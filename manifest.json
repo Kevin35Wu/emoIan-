@@ -4,7 +4,7 @@
   "description": "114-2 基礎解剖學整合課程表",
   "start_url": "/anatomy-schedule/",
   "scope": "/anatomy-schedule/",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#f8fafc",
   "theme_color": "#2563eb",
   "orientation": "portrait",
