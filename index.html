@@ -9,22 +9,17 @@
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
 
         :root {
-            /* 流動字體：手機~平板自動縮放 */
             --fs-xs:   clamp(10px, 1.6vw, 14px);
             --fs-sm:   clamp(12px, 1.9vw, 16px);
             --fs-base: clamp(14px, 2.2vw, 19px);
             --fs-lg:   clamp(16px, 2.6vw, 22px);
             --fs-xl:   clamp(18px, 3vw,   26px);
             --fs-2xl:  clamp(20px, 3.5vw, 30px);
-            /* 間距 */
             --sp-sm:   clamp(8px,  1.5vw, 14px);
             --sp-md:   clamp(14px, 2.5vw, 24px);
             --sp-lg:   clamp(18px, 3vw,   32px);
-            /* 圓角 */
             --r-card:  clamp(18px, 3vw, 28px);
-            /* mood icon */
             --mood-img: clamp(36px, 6vw, 60px);
-            /* nav pill */
             --pill-fs: clamp(11px, 1.8vw, 15px);
         }
 
@@ -53,16 +48,13 @@
         }
         .space-y-4 > * + * { margin-top: var(--sp-md); }
 
-        /* Header */
         header h1  { font-size: var(--fs-xl); }
         header p   { font-size: var(--fs-xs); }
         #currentWeekBadge { font-size: var(--fs-xs); }
 
-        /* Week title */
         .week-title-emoji { font-size: var(--fs-lg); }
         .week-title-text  { font-size: var(--fs-lg); }
 
-        /* Course cards */
         .course-card {
             padding: var(--sp-md);
             border-radius: var(--r-card);
@@ -71,7 +63,6 @@
         .course-card .course-name { font-size: var(--fs-base); }
         .course-card .teacher-name { font-size: var(--fs-xs); }
 
-        /* Exam cards */
         .exam-card { padding: var(--sp-lg); border-radius: var(--r-card); }
         .exam-card .exam-title { font-size: var(--fs-xl); }
         .exam-card .exam-sub   { font-size: var(--fs-xs); }
@@ -81,7 +72,6 @@
         .badge-lab     { background-color: #f0fdf4; color: #15803d; border: 1px solid #dcfce7; font-size: var(--fs-xs); }
         .badge-exam    { background-color: #fef2f2; color: #b91c1c; border: 1px solid #fee2e2; font-size: var(--fs-xs); }
 
-        /* Floating nav */
         #floatingNav {
             transform: translateY(100%);
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -105,7 +95,6 @@
             transition: all 0.2s ease;
         }
 
-        /* Mood selector */
         .mood-selector {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -143,7 +132,6 @@
         }
         .mood-btn.active .mood-label { color: #1e293b; }
 
-        /* Dots */
         .swipe-dots { display: flex; justify-content: center; gap: clamp(4px, 1vw, 8px); padding: 8px 0 0; }
         .swipe-dot {
             width: clamp(5px, 1vw, 8px);
@@ -465,7 +453,6 @@
     const swipeContainer = document.getElementById('swipeContainer');
     let currentWeek = 0;
 
-    // iOS standalone vh fix
     function setVh() {
         document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
     }
@@ -493,7 +480,6 @@
         let touchStartX = 0, touchStartY = 0, dragX = 0;
         let swipeDirection = null;
 
-        // Attach touch to each slide so vertical scroll works naturally per slide
         function attachSlideSwipe(slide) {
             slide.addEventListener('touchstart', (e) => {
                 touchStartX = e.touches[0].clientX;
@@ -517,7 +503,6 @@
                     const base = -currentWeek * (100 / 7);
                     swipeContainer.style.transform = `translateX(calc(${base}% + ${dx}px))`;
                 }
-                // if 'v', do nothing - let the slide's own overflow-y scroll naturally
             }, { passive: false });
 
             slide.addEventListener('touchend', () => {
@@ -535,7 +520,6 @@
 
         document.querySelectorAll('.week-slide').forEach(attachSlideSwipe);
 
-        // Desktop mouse swipe on main
         let mouseStartX = 0, mouseDown = false, wasDragging = false;
         main.addEventListener('mousedown', (e) => { mouseStartX = e.clientX; mouseDown = true; wasDragging = false; swipeContainer.style.transition = 'none'; });
         main.addEventListener('mousemove', (e) => {
@@ -619,12 +603,5 @@
     }
 </script>
 
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/anatomy-schedule/sw.js', {scope: '/anatomy-schedule/'});
-        });
-      }
-    </script>
 </body>
 </html>
